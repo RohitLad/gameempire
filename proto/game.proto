@@ -1,0 +1,44 @@
+syntax = "proto3";
+package game;
+
+option go_package = "gameempire/proto";
+
+// client -> server
+message Join {
+  string name = 1;
+}
+message Input {
+  float angle = 1; // requested heading, radians
+  bool boost = 2;
+}
+
+// server -> client
+message Welcome {
+  uint32 id = 1;
+}
+message Me {
+  float x = 1;
+  float y = 2;
+  float angle = 3;
+  float mass = 4;
+  bool alive = 5;
+}
+message Point {
+  sint32 x = 1;
+  sint32 y = 2;
+}
+message Snake {
+  uint32 id = 1;
+  string name = 2;
+  float angle = 3;
+  float mass = 4;
+  repeated Point points = 5; // trailing path points, newest first
+  float x = 6;               // live head position
+  float y = 7;
+}
+message Snapshot {
+  uint64 t = 1;
+  Me me = 2;
+  repeated Snake snakes = 3; // others in viewport
+  repeated Point food = 4;   // food in viewport
+}
